@@ -18,5 +18,7 @@ Then open http://localhost:3000.
 Edit `lib/site.js`. It holds the products and prices, the WhatsApp number and other
 contact details, and customer testimonials. Product photos go in `public/products`.
 
-"Order" buttons open a WhatsApp chat with the number in `contact.whatsapp`. If it is
-empty, they lead to the contact page instead.
+Shoppers add pairs to a bag, enter their sizes and send the whole order as one WhatsApp
+message to the number in `contact.whatsapp`. If it is empty, the bag points to the contact
+page instead. The bag is kept in the shopper's own browser (`lib/bag.js`); nothing is
+stored on a server.

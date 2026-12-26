@@ -23,10 +23,10 @@ export default function Contact({ headingLevel: Heading = "h2" }) {
   const hasDetails = Boolean(whatsapp) || details.length > 0;
 
   return (
-    <section className="bg-cream">
+    <section className="bg-ink text-white">
       <div className="container-page py-16 lg:py-24">
         <Heading className="section-title">Contact us</Heading>
-        <p className="mt-3 max-w-[60ch] text-lg">
+        <p className="mt-4 max-w-[60ch] text-lg">
           {hasDetails
             ? "Tell us the style and size you want, and we’ll take it from there."
             : "Online ordering is opening soon. Please check back for our contact details."}
