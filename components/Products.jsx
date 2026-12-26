@@ -30,7 +30,7 @@ export default function Products({ headingLevel: Heading = "h2" }) {
       <p className="mt-3 max-w-[60ch] text-lg">
         Every pair is made by hand. Pick a style and order it directly from us.
       </p>
-      <ul className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
         {products.map((product) => (
           <li key={product.slug} className="flex flex-col">
             <div className="relative aspect-[3/4] overflow-hidden rounded-[20px] bg-cream">
@@ -38,7 +38,7 @@ export default function Products({ headingLevel: Heading = "h2" }) {
                 src={product.image}
                 alt={product.name}
                 fill
-                sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+                sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw"
                 className="object-cover"
               />
             </div>
