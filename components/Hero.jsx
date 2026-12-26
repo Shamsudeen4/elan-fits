@@ -1,88 +1,87 @@
-
 "use client";
-import React, { useState, useEffect } from "react";
+
 import Image from "next/image";
-import { jersey, montserrat } from "../app/font";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { products } from "@/lib/site";
 
-const images = ["/mainhero.png", "/caro1.jpg", "/caro1.jpg","/caro2.jpg","/caro3.jpg","/caro4.jpg","/caro5.jpg","/caro6.jpg", "/caro7.jpg"];
+const slides = products.filter((product) => product.featured);
 
-const Hero = () => {
+export default function Hero() {
   const [current, setCurrent] = useState(0);
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (paused || reducedMotion.matches) return;
     const interval = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % images.length);
-    }, 3000); // change image every 3s
+      setCurrent((previous) => (previous + 1) % slides.length);
+    }, 4000);
     return () => clearInterval(interval);
-  }, []);
+  }, [paused]);
+
+  // Choosing a photo also stops the slideshow so it stays on screen.
+  const choose = (index) => {
+    setCurrent(index);
+    setPaused(true);
+  };
 
   return (
-    <div className="bg-[#F09B06] h-[85vh] flex items-center justify-center">
-      <div className="p-[10px] flex items-center gap-[200px]">
-        {/* LEFT SIDE */}
-        <div className="flex flex-col gap-[50px] items-start">
-          <div className="flex flex-col gap-[10px]">
-            <h1
-              className={`${jersey.className} leading-[90px] text-[100px] w-[39vw] text-[white]`}
-            >
-              Handcrafted Leather Footwear for All
-            </h1>
-            <p
-              className={`${montserrat.className} text-[38px] text-[white]`}
-            >
-              Timeless. Durable. Beautiful.
-            </p>
-          </div>
-          <button className="text-[#F09B06] text-[25px] bg-[white] px-[20px] py-[10px] rounded-[10px] border-2 border-[white] hover:text-[white] hover:bg-[#F09B06] hover:px-[24px] hover:py-[15px] transition-all duration-300 ease-linear cursor-pointer">
+    <section className="bg-brand">
+      <div className="container-page grid items-center gap-10 py-12 md:grid-cols-2 lg:min-h-[85vh] lg:py-16">
+        <div className="flex flex-col items-start gap-6 lg:gap-8">
+          <h1 className="font-display text-6xl leading-[0.9] text-white sm:text-7xl lg:text-8xl">
+            Handcrafted Leather Footwear for All
+          </h1>
+          <p className="text-xl sm:text-2xl lg:text-3xl">
+            Timeless. Durable. Beautiful.
+          </p>
+          <Link href="/products" className="btn btn-light text-xl">
             Shop Now
-          </button>
+          </Link>
         </div>
 
-        {/* RIGHT SIDE */}
-        <div className="flex gap-[60px]">
-          {/* Side stacked images */}
-          <div className="flex flex-col gap-[140px]">
-            <Image
-              className="relative right-[180px] rounded-full border-[3px] border-[white]"
-              src="/hero1.png"
-              width={100}
-              height={100}
-              alt="hero1"
-            />
-            <Image
-              className="relative right-[30px] rounded-full border-[3px] border-[white]"
-              src="/hero3.png"
-              width={100}
-              height={100}
-              alt="hero3"
-            />
-            <Image
-              className="relative right-[170px] rounded-full border-[3px] border-[white]"
-              src="/hero2.png"
-              width={100}
-              height={100}
-              alt="hero2"
-            />
-          </div>
-
-          {/* Slideshow */}
-          <div className="relative w-[400px] h-[600px] overflow-hidden rounded-[20px] border-4 border-[white] shadow-xl">
-            {images.map((src, index) => (
+        <div className="flex flex-col items-center gap-5 lg:flex-row-reverse lg:justify-start lg:gap-10">
+          <div className="relative aspect-[3/4] w-full max-w-[440px] overflow-hidden rounded-[20px] border-4 border-white">
+            {slides.map((slide, index) => (
               <Image
-                key={index}
-                src={src}
-                alt={`slide-${index}`}
+                key={slide.slug}
+                src={slide.image}
+                alt={slide.name}
+                aria-hidden={index !== current}
                 fill
-                className={`object-cover absolute top-0 left-0 transition-all duration-1000 ease-in-out
-                  ${index === current ? "translate-x-0 opacity-100" : "translate-x-full opacity-0"}`}
-                priority={index === 0}
+                sizes="(min-width: 480px) 440px, 100vw"
+                preload={index === 0}
+                className={`object-cover transition-opacity duration-700 motion-reduce:transition-none ${
+                  index === current ? "opacity-100" : "opacity-0"
+                }`}
               />
+            ))}
+            <button
+              type="button"
+              onClick={() => setPaused(!paused)}
+              className="absolute bottom-3 right-3 min-h-11 rounded-[10px] bg-white px-4 text-sm font-semibold motion-reduce:hidden"
+            >
+              {paused ? "Play" : "Pause"}
+              <span className="sr-only"> slideshow</span>
+            </button>
+          </div>
+          <div className="flex gap-2 sm:gap-4 lg:flex-col lg:gap-6">
+            {slides.map((slide, index) => (
+              <button
+                key={slide.slug}
+                type="button"
+                onClick={() => choose(index)}
+                aria-label={`Show ${slide.name}`}
+                aria-pressed={index === current}
+                className="relative size-16 overflow-hidden rounded-full border-[3px] border-white aria-pressed:border-ink lg:size-20 lg:odd:-translate-x-4"
+              >
+                <Image src={slide.image} alt="" fill sizes="80px" className="object-cover" />
+              </button>
             ))}
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
-};
-
-export default Hero;
+}

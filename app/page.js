@@ -1,19 +1,17 @@
-import About from '@/components/About'
-import Hero from '@/components/Hero'
-import Navbar from '@/components/Navbar'
-import Products from '@/components/Products'
-import React from 'react'
+import About from "@/components/About";
+import Contact from "@/components/Contact";
+import Hero from "@/components/Hero";
+import Products from "@/components/Products";
+import Testimonials from "@/components/Testimonials";
 
-const page = () => {
+export default function HomePage() {
   return (
-    <div>
-      <div className=' '><Navbar /></div>
-      
-      <Hero/>
-      <About/>
-      <Products/>
-    </div>
-  )
+    <>
+      <Hero />
+      <Products />
+      <About />
+      <Testimonials />
+      <Contact />
+    </>
+  );
 }
-
-export default page

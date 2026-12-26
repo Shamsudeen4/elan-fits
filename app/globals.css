@@ -1,34 +1,43 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-@import "animate.css";
+@import "tailwindcss";
 
-ul{
-  font-weight: 500;
-}
-input[type='number'] {
-  -moz-appearance: textfield;
-  appearance: textfield;
+@theme inline {
+  --font-sans: var(--font-montserrat), sans-serif;
+  --font-display: var(--font-jersey), sans-serif;
 }
 
-input[type='number']::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
+@theme {
+  --color-brand: #f09b06;
+  --color-ink: #2b1a0e;
+  --color-cream: #fff8ec;
 }
 
-input[type='number']::-webkit-outer-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
+@layer base {
+  html {
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-white font-sans font-medium text-ink;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
 }
-*{
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-p{
-  font-weight: 500;
-}
-button{
-  font-weight: 600;
-  
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+  .section-title {
+    @apply font-display text-4xl uppercase leading-none text-brand sm:text-5xl;
+  }
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center rounded-[10px] border-2 px-5 py-2 font-semibold transition-colors;
+  }
+  .btn-brand {
+    @apply border-brand bg-brand text-ink hover:bg-white;
+  }
+  .btn-light {
+    @apply border-white bg-white text-ink hover:bg-transparent;
+  }
 }
