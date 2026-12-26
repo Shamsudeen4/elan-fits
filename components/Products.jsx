@@ -26,9 +26,12 @@ export default function Products({ headingLevel: Heading = "h2" }) {
               {product.name}
             </ItemHeading>
             <p className="mt-1 text-muted">{product.description}</p>
-            <p className="mt-3 text-lg font-semibold">
-              {priceLabel(product)}
-            </p>
+            <div className="mt-3 flex items-baseline justify-between gap-3">
+              <p className="text-lg font-semibold">{priceLabel(product)}</p>
+              {product.category && (
+                <p className="text-sm font-medium">{product.category}</p>
+              )}
+            </div>
             <ProductOrder product={product} />
           </li>
         ))}
