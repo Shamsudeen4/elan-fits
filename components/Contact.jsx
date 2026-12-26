@@ -24,9 +24,9 @@ export default function Contact({ headingLevel: Heading = "h2" }) {
 
   return (
     <section className="bg-brand">
-      <div className="container-page py-16 lg:py-24">
-        <Heading className="section-title">Contact us</Heading>
-        <p className="mt-4 max-w-[60ch] text-lg">
+      <div className="container-page py-20 text-center lg:py-32">
+        <Heading className="section-title lg:text-8xl">Talk to us</Heading>
+        <p className="mx-auto mt-5 max-w-[50ch] text-lg">
           {hasDetails
             ? "Tell us the style and size you want, and we’ll take it from there."
             : "Online ordering is opening soon. Please check back for our contact details."}
@@ -42,10 +42,10 @@ export default function Contact({ headingLevel: Heading = "h2" }) {
           </a>
         )}
         {details.length > 0 && (
-          <dl className="mt-10 flex flex-wrap gap-x-16 gap-y-6">
+          <dl className="mt-10 flex flex-wrap justify-center gap-x-16 gap-y-6">
             {details.map(({ label, text, href }) => (
               <div key={label}>
-                <dt className="font-semibold">{label}</dt>
+                <dt className="font-medium">{label}</dt>
                 <dd className="mt-1 break-words">
                   {href ? (
                     <a href={href} className="underline underline-offset-4">

@@ -1,12 +1,9 @@
-import { Marcellus, Montserrat } from "next/font/google";
+import { Bodoni_Moda, Jost } from "next/font/google";
 
-export const montserrat = Montserrat({
-  subsets: ["latin"],
-  variable: "--font-montserrat",
-});
+export const jost = Jost({ subsets: ["latin", "latin-ext"], variable: "--font-jost" });
 
-export const marcellus = Marcellus({
-  weight: "400",
+export const bodoni = Bodoni_Moda({
   subsets: ["latin"],
-  variable: "--font-marcellus",
+  axes: ["opsz"],
+  variable: "--font-bodoni",
 });

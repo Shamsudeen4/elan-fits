@@ -15,17 +15,18 @@ import {
 } from "@/lib/bag";
 import { formatNaira, priceLabel, products, whatsappLink } from "@/lib/site";
 import { Quantity, SizeSelect } from "./OrderFields";
+import ProductName from "./ProductName";
 
 function Line({ line }) {
   const product = products.find(({ slug }) => slug === line.slug);
   const { id, fit, size, quantity } = line;
   return (
     <li className="flex gap-4 border-b border-line py-6">
-      <div className="relative aspect-[3/4] w-20 shrink-0 self-start bg-mist">
-        <Image src={product.image} alt="" fill sizes="80px" className="object-cover" />
+      <div className="relative aspect-[4/5] w-24 shrink-0 self-start bg-mist">
+        <Image src={product.image} alt="" fill sizes="96px" className="object-cover" />
       </div>
       <div className="min-w-0 flex-1">
-        <h3 className="font-semibold">{product.name}</h3>
+        <h3 className="product-name"><ProductName name={product.name} /></h3>
         <p className="text-sm text-muted">
           {fit && `${fit}’s, `}
           {priceLabel(product, fit)}
@@ -66,22 +67,22 @@ export default function Bag() {
       ref={dialog}
       id={BAG_ID}
       aria-labelledby="bag-title"
-      className="m-0 ml-auto h-dvh max-h-none w-full max-w-md bg-white text-ink backdrop:bg-ink/50"
+      className="m-0 ml-auto h-dvh max-h-none w-full max-w-md bg-white text-ink backdrop:bg-ink/60"
       onClick={(event) => event.target === dialog.current && close()}
     >
       <div className="flex min-h-full flex-col px-5 sm:px-8">
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-white py-4">
           <h2 id="bag-title" className="font-display text-3xl">
-            Your bag
+            Your cart
           </h2>
-          <button type="button" className="min-h-11 text-sm font-semibold" onClick={close}>
+          <button type="button" className="min-h-11 text-sm font-medium" onClick={close}>
             Close
           </button>
         </div>
 
         {bag.length === 0 ? (
           <div className="py-12">
-            <p>Your bag is empty. Add a pair you like and it will show up here.</p>
+            <p>Your cart is empty. Add a pair you like and it will show up here.</p>
             <Link href="/products" className="btn btn-brand mt-6" onClick={close}>
               See the collection
             </Link>
@@ -106,7 +107,7 @@ export default function Bag() {
             <div className="mt-6 pb-8">
               {total.amount > 0 && (
                 <div className="mb-4 border-b border-line pb-4">
-                  <p className="flex justify-between text-lg font-semibold">
+                  <p className="flex justify-between text-lg font-medium">
                     <span>{total.complete ? "Total" : "Total so far"}</span>
                     <span>{formatNaira(total.amount)}</span>
                   </p>
@@ -120,11 +121,11 @@ export default function Bag() {
               <p className="text-sm text-muted">
                 {missingSize
                   ? "Some sizes are blank. You can add them now or tell us on WhatsApp."
-                  : "WhatsApp opens with your order written out. We’ll reply to confirm your order and delivery."}
+                  : "WhatsApp opens with your whole order written out. Just press send, and we’ll reply to confirm it."}
               </p>
               {order ? (
                 <a href={order} target="_blank" rel="noopener noreferrer" className="btn btn-brand mt-4 w-full">
-                  Send order on WhatsApp
+                  Check out on WhatsApp
                 </a>
               ) : (
                 <Link href="/contact" className="btn btn-brand mt-4 w-full" onClick={close}>
@@ -136,7 +137,7 @@ export default function Bag() {
                   Keep shopping
                 </button>
                 <button type="button" className="min-h-11 underline underline-offset-4" onClick={clearBag}>
-                  Empty bag
+                  Empty cart
                 </button>
               </div>
             </div>

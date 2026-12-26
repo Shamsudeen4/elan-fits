@@ -1,7 +1,7 @@
 import About from "@/components/About";
 
 export const metadata = {
-  title: "About Us",
+  title: "Our story",
   description: "The story behind Elan Fits and our handcrafted leather footwear.",
 };
 

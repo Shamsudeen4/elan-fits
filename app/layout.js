@@ -2,7 +2,7 @@ import Bag from "@/components/Bag";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import { site } from "@/lib/site";
-import { marcellus, montserrat } from "./font";
+import { bodoni, jost } from "./font";
 import "./globals.css";
 
 export const metadata = {
@@ -15,7 +15,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${montserrat.variable} ${marcellus.variable}`}>
+    <html lang="en" className={`${jost.variable} ${bodoni.variable}`}>
       <body className="flex min-h-screen flex-col">
         <Navbar />
         <main className="flex-1">{children}</main>

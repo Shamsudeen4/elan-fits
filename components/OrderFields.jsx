@@ -26,7 +26,7 @@ export function SizeSelect({ value, onChange, invalid, describedBy, selectRef })
 }
 
 export function Quantity({ value, onChange, name }) {
-  const step = "grid size-[42px] place-items-center text-lg disabled:opacity-40";
+  const step = "grid size-[46px] place-items-center text-lg disabled:opacity-40";
   return (
     <div role="group" aria-label={`Quantity of ${name}`}>
       <span className="block text-sm font-medium" aria-hidden="true">

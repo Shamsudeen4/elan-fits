@@ -18,7 +18,6 @@ Then open http://localhost:3000.
 Edit `lib/site.js`. It holds the products and prices, the WhatsApp number and other
 contact details, and customer testimonials. Product photos go in `public/products`.
 
-Shoppers choose a size and quantity on a shoe and tap **Order on WhatsApp**, which opens a
-chat with `contact.whatsapp` and the message already written. To order several styles
-together they use the bag, which sends one message. The sizes on offer are the `sizes` list
-in `lib/site.js`. The bag is kept in the shopper's own browser (`lib/bag.js`).
+Shoppers open a shoe, choose a size and quantity, and add it to the cart. **Check out on
+WhatsApp** opens a chat with `contact.whatsapp` and the whole order already written. The sizes on offer are the `sizes` list
+in `lib/site.js`. The cart is kept in the shopper's own browser (`lib/bag.js`).
