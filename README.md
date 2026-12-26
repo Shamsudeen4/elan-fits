@@ -18,5 +18,5 @@ Then open http://localhost:3000.
 Edit `lib/site.js`. It holds the products and prices, the WhatsApp number and other
 contact details, and customer testimonials. Product photos go in `public/products`.
 
-**Before launch, set `contact.whatsapp`.** Until then, "Order" buttons lead to the
-contact page, which says ordering is opening soon.
+"Order" buttons open a WhatsApp chat with the number in `contact.whatsapp`. If it is
+empty, they lead to the contact page instead.
