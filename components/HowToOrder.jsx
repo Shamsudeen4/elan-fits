@@ -1,11 +1,11 @@
 const steps = [
   {
-    title: "Fill your bag",
-    text: "Add each pair you want, then enter the size and quantity.",
+    title: "Choose size and quantity",
+    text: "Pick them on the shoe you like. Want more than one style? Use the bag.",
   },
   {
-    title: "Send it on WhatsApp",
-    text: "Your whole order is written out for you in one message.",
+    title: "Tap to order",
+    text: "WhatsApp opens with your message already written. Just press send.",
   },
   {
     title: "Confirm with us",
@@ -20,11 +20,17 @@ export default function HowToOrder() {
         <h2 className="section-title">How to order</h2>
         <ol className="mt-10 grid gap-8 md:grid-cols-3 md:gap-12">
           {steps.map(({ title, text }, index) => (
-            <li key={title} className="border-t-2 border-brand pt-5">
-              <h3 className="font-display text-2xl">
-                {index + 1}. {title}
-              </h3>
-              <p className="mt-2 max-w-[40ch] text-muted">{text}</p>
+            <li key={title} className="flex gap-5">
+              <span
+                aria-hidden="true"
+                className="grid size-14 shrink-0 place-items-center bg-brand font-display text-3xl"
+              >
+                {index + 1}
+              </span>
+              <div>
+                <h3 className="font-display text-2xl">{title}</h3>
+                <p className="mt-2 max-w-[40ch] text-muted">{text}</p>
+              </div>
             </li>
           ))}
         </ol>

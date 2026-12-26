@@ -7,18 +7,17 @@ import {
   addAnotherSize,
   BAG_ID,
   clearBag,
-  MAX_QUANTITY,
-  orderMessage,
+  interestMessage,
   removeLine,
   updateLine,
   useBag,
 } from "@/lib/bag";
 import { products, whatsappLink } from "@/lib/site";
+import { Quantity, SizeSelect } from "./OrderFields";
 
 function Line({ line }) {
   const product = products.find(({ slug }) => slug === line.slug);
   const { id, size, quantity } = line;
-  const step = "grid size-11 place-items-center text-lg disabled:opacity-40";
   return (
     <li className="flex gap-4 border-b border-line py-6">
       <div className="relative aspect-[3/4] w-20 shrink-0 self-start bg-mist">
@@ -27,45 +26,13 @@ function Line({ line }) {
       <div className="min-w-0 flex-1">
         <h3 className="font-semibold">{product.name}</h3>
         <p className="text-sm text-muted">{product.price ?? "Ask for price"}</p>
-        <div className="mt-4 flex flex-wrap items-end gap-3">
-          <label className="w-28 text-sm">
-            Shoe size
-            <input
-              className="field mt-1"
-              value={size}
-              maxLength={20}
-              placeholder="e.g. 42"
-              autoComplete="off"
-              onChange={(event) => updateLine(id, { size: event.target.value })}
-            />
-          </label>
-          <div
-            role="group"
-            aria-label={`Quantity of ${product.name}`}
-            className="flex items-center border border-muted"
-          >
-            <button
-              type="button"
-              className={step}
-              aria-label="One fewer"
-              disabled={quantity <= 1}
-              onClick={() => updateLine(id, { quantity: quantity - 1 })}
-            >
-              −
-            </button>
-            <span aria-live="polite" className="min-w-6 text-center tabular-nums">
-              {quantity}
-            </span>
-            <button
-              type="button"
-              className={step}
-              aria-label="One more"
-              disabled={quantity >= MAX_QUANTITY}
-              onClick={() => updateLine(id, { quantity: quantity + 1 })}
-            >
-              +
-            </button>
-          </div>
+        <div className="mt-4 grid grid-cols-[1fr_auto] gap-3">
+          <SizeSelect value={size} onChange={(value) => updateLine(id, { size: value })} />
+          <Quantity
+            value={quantity}
+            name={product.name}
+            onChange={(value) => updateLine(id, { quantity: value })}
+          />
         </div>
         <div className="mt-2 flex gap-5 text-sm">
           <button type="button" className="min-h-11 underline underline-offset-4" onClick={() => addAnotherSize(id)}>
@@ -86,8 +53,8 @@ export default function Bag() {
   const [name, setName] = useState("");
   const [location, setLocation] = useState("");
   const close = () => dialog.current.close();
-  const order = whatsappLink(orderMessage(bag, { name, location }));
-  const missingSize = bag.some(({ size }) => !size.trim());
+  const order = whatsappLink(interestMessage(bag, { name, location }));
+  const missingSize = bag.some(({ size }) => !size);
 
   return (
     <dialog
@@ -110,7 +77,7 @@ export default function Bag() {
         {bag.length === 0 ? (
           <div className="py-12">
             <p>Your bag is empty. Add a pair you like and it will show up here.</p>
-            <Link href="/products" className="btn btn-ink mt-6" onClick={close}>
+            <Link href="/products" className="btn btn-brand mt-6" onClick={close}>
               See the collection
             </Link>
           </div>
@@ -138,11 +105,11 @@ export default function Bag() {
                   : "WhatsApp opens with your order written out. We’ll reply to confirm the price and delivery."}
               </p>
               {order ? (
-                <a href={order} target="_blank" rel="noopener noreferrer" className="btn btn-ink mt-4 w-full">
+                <a href={order} target="_blank" rel="noopener noreferrer" className="btn btn-brand mt-4 w-full">
                   Send order on WhatsApp
                 </a>
               ) : (
-                <Link href="/contact" className="btn btn-ink mt-4 w-full" onClick={close}>
+                <Link href="/contact" className="btn btn-brand mt-4 w-full" onClick={close}>
                   Contact us to order
                 </Link>
               )}

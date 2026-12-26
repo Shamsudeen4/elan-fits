@@ -65,7 +65,7 @@ export default function Navbar() {
                   href={href}
                   onClick={close}
                   aria-current={pathname === href ? "page" : undefined}
-                  className="block py-3 text-sm font-medium decoration-brand decoration-2 underline-offset-8 hover:underline aria-[current=page]:underline"
+                  className="block py-3 text-sm font-medium decoration-brand decoration-[3px] underline-offset-8 hover:underline aria-[current=page]:underline"
                 >
                   {label}
                 </Link>

@@ -28,11 +28,11 @@ export default function Hero() {
 
   return (
     <section className="grid md:grid-cols-2">
-      <div className="flex flex-col justify-center gap-6 px-5 py-14 sm:px-8 md:py-16 lg:gap-8 xl:pl-[max(2rem,calc((100vw-80rem)/2+2rem))]">
+      <div className="flex flex-col justify-center bg-brand gap-6 px-5 py-14 sm:px-8 md:py-16 lg:gap-8 xl:pl-[max(2rem,calc((100vw-80rem)/2+2rem))]">
         <h1 className="font-display text-5xl leading-[1.08] lg:text-6xl xl:text-7xl">
           Handcrafted leather footwear for all
         </h1>
-        <p className="text-lg text-muted lg:text-xl">
+        <p className="text-lg lg:text-xl">
           Timeless. Durable. Beautiful.
         </p>
         <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
@@ -51,7 +51,7 @@ export default function Hero() {
               onClick={() => choose(index)}
               aria-label={`Show ${slide.name}`}
               aria-pressed={index === current}
-              className="border-b-2 border-transparent pb-2 aria-pressed:border-brand"
+              className="border-b-2 border-transparent pb-2 aria-pressed:border-ink"
             >
               <span className="relative block h-20 w-15 bg-mist">
                 <Image src={slide.image} alt="" fill sizes="60px" className="object-cover" />

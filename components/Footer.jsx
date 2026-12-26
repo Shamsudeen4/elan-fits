@@ -3,11 +3,11 @@ import { contact, site } from "@/lib/site";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line">
+    <footer className="bg-ink text-white">
       <div className="container-page flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="font-display text-3xl leading-none">{site.name}</p>
-          <p className="mt-1 text-sm text-muted">{site.tagline}</p>
+          <p className="mt-1 text-sm">{site.tagline}</p>
         </div>
         <nav aria-label="Footer">
           <ul className="flex flex-wrap gap-x-8 gap-y-3 text-sm">

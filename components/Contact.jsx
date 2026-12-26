@@ -23,7 +23,7 @@ export default function Contact({ headingLevel: Heading = "h2" }) {
   const hasDetails = Boolean(whatsapp) || details.length > 0;
 
   return (
-    <section className="bg-ink text-white">
+    <section className="bg-brand">
       <div className="container-page py-16 lg:py-24">
         <Heading className="section-title">Contact us</Heading>
         <p className="mt-4 max-w-[60ch] text-lg">
@@ -36,7 +36,7 @@ export default function Contact({ headingLevel: Heading = "h2" }) {
             href={whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-brand mt-8"
+            className="btn btn-ink mt-8"
           >
             Chat on WhatsApp
           </a>
