@@ -18,7 +18,7 @@ import { Quantity, SizeSelect } from "./OrderFields";
 
 function Line({ line }) {
   const product = products.find(({ slug }) => slug === line.slug);
-  const { id, size, quantity } = line;
+  const { id, fit, size, quantity } = line;
   return (
     <li className="flex gap-4 border-b border-line py-6">
       <div className="relative aspect-[3/4] w-20 shrink-0 self-start bg-mist">
@@ -26,7 +26,10 @@ function Line({ line }) {
       </div>
       <div className="min-w-0 flex-1">
         <h3 className="font-semibold">{product.name}</h3>
-        <p className="text-sm text-muted">{priceLabel(product)}</p>
+        <p className="text-sm text-muted">
+          {fit && `${fit}’s, `}
+          {priceLabel(product, fit)}
+        </p>
         <div className="mt-4 grid grid-cols-[1fr_auto] gap-3">
           <SizeSelect value={size} onChange={(value) => updateLine(id, { size: value })} />
           <Quantity
