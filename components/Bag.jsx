@@ -6,13 +6,14 @@ import { useRef, useState } from "react";
 import {
   addAnotherSize,
   BAG_ID,
+  bagTotal,
   clearBag,
   interestMessage,
   removeLine,
   updateLine,
   useBag,
 } from "@/lib/bag";
-import { products, whatsappLink } from "@/lib/site";
+import { formatNaira, priceLabel, products, whatsappLink } from "@/lib/site";
 import { Quantity, SizeSelect } from "./OrderFields";
 
 function Line({ line }) {
@@ -25,7 +26,7 @@ function Line({ line }) {
       </div>
       <div className="min-w-0 flex-1">
         <h3 className="font-semibold">{product.name}</h3>
-        <p className="text-sm text-muted">{product.price ?? "Ask for price"}</p>
+        <p className="text-sm text-muted">{priceLabel(product)}</p>
         <div className="mt-4 grid grid-cols-[1fr_auto] gap-3">
           <SizeSelect value={size} onChange={(value) => updateLine(id, { size: value })} />
           <Quantity
@@ -54,6 +55,7 @@ export default function Bag() {
   const [location, setLocation] = useState("");
   const close = () => dialog.current.close();
   const order = whatsappLink(interestMessage(bag, { name, location }));
+  const total = bagTotal(bag);
   const missingSize = bag.some(({ size }) => !size);
 
   return (
@@ -99,10 +101,23 @@ export default function Bag() {
               </label>
             </div>
             <div className="mt-6 pb-8">
+              {total.amount > 0 && (
+                <div className="mb-4 border-b border-line pb-4">
+                  <p className="flex justify-between text-lg font-semibold">
+                    <span>{total.complete ? "Total" : "Total so far"}</span>
+                    <span>{formatNaira(total.amount)}</span>
+                  </p>
+                  <p className="mt-1 text-sm text-muted">
+                    {total.complete
+                      ? "Delivery is not included."
+                      : "Delivery and shoes marked “Ask for price” are not included."}
+                  </p>
+                </div>
+              )}
               <p className="text-sm text-muted">
                 {missingSize
                   ? "Some sizes are blank. You can add them now or tell us on WhatsApp."
-                  : "WhatsApp opens with your order written out. We’ll reply to confirm the price and delivery."}
+                  : "WhatsApp opens with your order written out. We’ll reply to confirm your order and delivery."}
               </p>
               {order ? (
                 <a href={order} target="_blank" rel="noopener noreferrer" className="btn btn-brand mt-4 w-full">

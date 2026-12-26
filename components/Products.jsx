@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { products } from "@/lib/site";
+import { priceLabel, products } from "@/lib/site";
 import ProductOrder from "./ProductOrder";
 
 export default function Products({ headingLevel: Heading = "h2" }) {
@@ -26,8 +26,8 @@ export default function Products({ headingLevel: Heading = "h2" }) {
               {product.name}
             </ItemHeading>
             <p className="mt-1 text-muted">{product.description}</p>
-            <p className="mt-3 text-sm font-semibold">
-              {product.price ?? "Ask for price"}
+            <p className="mt-3 text-lg font-semibold">
+              {priceLabel(product)}
             </p>
             <ProductOrder product={product} />
           </li>

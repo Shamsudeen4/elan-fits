@@ -9,7 +9,7 @@ const steps = [
   },
   {
     title: "Confirm with us",
-    text: "We reply to agree the price, sizing and delivery.",
+    text: "We reply to confirm your order, sizing and delivery.",
   },
 ];
 
