@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import ProductCard from "@/components/ProductCard";
 import ProductName from "@/components/ProductName";
 import ProductOrder from "@/components/ProductOrder";
-import { products } from "@/lib/site";
+import { products, shareImage, site } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -18,8 +18,17 @@ const find = async (params) => {
 };
 
 export async function generateMetadata({ params }) {
-  const { name, description } = await find(params);
-  return { title: name, description };
+  const { slug, name, description } = await find(params);
+  return {
+    title: name,
+    description,
+    openGraph: {
+      siteName: site.name,
+      type: "website",
+      url: `/products/${slug}`,
+      images: [shareImage(slug, name)],
+    },
+  };
 }
 
 export default async function ProductPage({ params }) {

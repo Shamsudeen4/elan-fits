@@ -1,16 +1,23 @@
 import Bag from "@/components/Bag";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
-import { site } from "@/lib/site";
+import { shareImage, site } from "@/lib/site";
 import { dela, lexend } from "./font";
 import "./globals.css";
 
 export const metadata = {
+  metadataBase: new URL(site.url),
   title: {
     default: `${site.name} | Handcrafted Leather Footwear`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
+  openGraph: {
+    siteName: site.name,
+    type: "website",
+    images: [shareImage("elan-fits", "Elan Fits logo beside a magenta leather slide")],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }) {
