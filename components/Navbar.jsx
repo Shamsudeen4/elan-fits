@@ -60,7 +60,7 @@ export default function Navbar() {
                   <Link
                     href={href}
                     aria-current={pathname === href ? "page" : undefined}
-                    className="flex min-h-11 items-center text-[1.1875rem] font-bold decoration-2 underline-offset-8 hover:underline aria-[current=page]:underline"
+                    className="flex min-h-11 items-center text-[1.1875rem] font-medium text-ink-deep decoration-2 underline-offset-8 hover:underline aria-[current=page]:underline"
                   >
                     {label}
                   </Link>

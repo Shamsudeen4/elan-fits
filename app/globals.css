@@ -14,6 +14,12 @@
   --color-muted: #7a574b;
   --color-line: #ecd0c2;
   --color-mist: #fff8f4;
+  /* The brown for text on orange, a little deeper so light letters stay readable. */
+  --color-ink-deep: #2b120c;
+  /* Lexend Deca is a wide font, so every weight is kept light. */
+  --font-weight-medium: 400;
+  --font-weight-semibold: 400;
+  --font-weight-bold: 500;
 }
 
 @layer base {
@@ -21,12 +27,20 @@
     overflow: hidden;
   }
   body {
-    @apply bg-paper font-sans text-ink;
+    @apply bg-paper font-sans font-light text-ink capitalize;
   }
   h1,
   h2,
   h3 {
     text-wrap: balance;
+  }
+  button,
+  select {
+    text-transform: inherit;
+  }
+  /* Keep what shoppers type exactly as they type it. */
+  input {
+    text-transform: none;
   }
   button:not(:disabled) {
     cursor: pointer;
@@ -38,6 +52,9 @@
 }
 
 @layer components {
+  .bg-brand {
+    color: var(--color-ink-deep);
+  }
   .container-page {
     @apply mx-auto w-full max-w-[88rem] px-5 sm:px-8 lg:px-12;
   }
@@ -55,11 +72,10 @@
     @apply bg-ink text-paper hover:bg-mist hover:text-ink;
   }
   .btn-brand {
-    /* Large, bold text: brown on orange is hard to read when small. */
-    @apply bg-brand text-[1.1875rem] font-bold text-ink hover:bg-ink hover:text-paper;
+    @apply bg-brand text-[1.1875rem] font-bold text-ink-deep hover:bg-ink hover:text-paper;
   }
   .btn-light {
-    @apply bg-paper text-ink hover:bg-brand;
+    @apply bg-paper text-ink hover:bg-brand hover:text-ink-deep;
   }
   .text-link {
     @apply inline-flex min-h-11 items-center font-medium underline decoration-1 underline-offset-[6px] hover:decoration-2;

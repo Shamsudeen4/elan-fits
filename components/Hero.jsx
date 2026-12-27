@@ -41,7 +41,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="relative mt-4 grid grid-cols-[auto_1fr] lg:mt-0 items-center gap-x-2 lg:gap-x-6">
+        <div className="relative mt-4 grid text-ink-deep grid-cols-[auto_1fr] lg:mt-0 items-center gap-x-2 lg:gap-x-6">
           {/* Stock photo: pexels.com/photo/5622579 (free licence). Swap in your own when you have one. */}
           <Image
             src="/hero-woman.webp"
