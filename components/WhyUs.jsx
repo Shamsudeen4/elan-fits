@@ -15,7 +15,7 @@ export default function WhyUs() {
       <div className="reveal relative aspect-[4/3] w-full self-center overflow-hidden rounded-3xl bg-mist">
         <Image
           src="/salamah.jpg"
-          alt="Woman in a white hijab and patterned top walking outdoors"
+          alt="The CEO of Elan Fits in a white hijab and patterned top walking outdoors"
           fill
           sizes="(min-width: 768px) 45vw, 100vw"
           className="object-cover object-[50%_55%]"
