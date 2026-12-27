@@ -32,7 +32,7 @@ export function Quantity({ value, onChange, name }) {
       <span className="block text-sm font-medium" aria-hidden="true">
         Quantity
       </span>
-      <div className="mt-1 flex items-center border border-muted bg-paper">
+      <div className="mt-1 flex w-fit items-center rounded-lg border border-muted bg-paper">
         <button
           type="button"
           className={step}

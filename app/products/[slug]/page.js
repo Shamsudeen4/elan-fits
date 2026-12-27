@@ -29,29 +29,29 @@ export default async function ProductPage({ params }) {
 
   return (
     <>
-      <section className="grid lg:grid-cols-[1.15fr_1fr]">
-        <div className="relative aspect-[4/5] bg-brand sm:aspect-square lg:aspect-auto lg:min-h-[min(calc(100svh-5rem),60rem)]">
+      <section className="container-page grid gap-x-16 pt-4 lg:grid-cols-[1.1fr_1fr] lg:pt-8">
+        <div className="relative aspect-square overflow-hidden rounded-3xl bg-brand lg:aspect-auto lg:min-h-[44rem]">
           <Image
             src={product.image}
             alt={product.name}
             fill
             preload
             sizes="(min-width: 1024px) 54vw, 100vw"
-            className="object-contain"
+            className="hero-shoe object-contain"
           />
         </div>
-        <div className="flex flex-col justify-center px-5 py-10 sm:px-8 lg:px-16 lg:py-16 xl:px-24">
+        <div className="flex flex-col justify-center py-10">
           <div className="w-full max-w-lg">
             {product.category && <p className="mb-3 text-muted">{product.category}</p>}
-            <h1 className="section-title"><ProductName name={product.name} /></h1>
+            <h1 className="section-title lg:!text-5xl"><ProductName name={product.name} /></h1>
             <p className="mt-4 text-lg text-muted">{product.description}</p>
             <ProductOrder product={product} />
           </div>
         </div>
       </section>
-      <section className="container-page py-16 lg:py-28">
+      <section className="container-page py-16 lg:py-24">
         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
-          <h2 className="section-title">More to love</h2>
+          <h2 className="section-title">You May Also Like</h2>
           <Link href="/products" className="text-link">See all shoes</Link>
         </div>
         <ul className="mt-8 grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-5 lg:mt-12 lg:grid-cols-4">

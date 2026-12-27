@@ -23,9 +23,9 @@ export default function Contact({ headingLevel: Heading = "h2" }) {
   const hasDetails = Boolean(whatsapp) || details.length > 0;
 
   return (
-    <section className="bg-brand">
-      <div className="container-page py-20 text-center lg:py-32">
-        <Heading className="section-title lg:text-8xl">Talk to us</Heading>
+    <section className="container-page py-6 lg:py-10">
+      <div className="rounded-3xl bg-brand px-5 py-20 text-center lg:py-28">
+        <Heading className="section-title lg:!text-7xl">Talk to Us</Heading>
         <p className="mx-auto mt-5 max-w-[42ch] text-balance text-2xl leading-snug">
           {hasDetails
             ? "Tell us the style and size you want, and we’ll take it from there."

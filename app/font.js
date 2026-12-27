@@ -1,9 +1,13 @@
-import { Bodoni_Moda, Jost } from "next/font/google";
+import { Archivo, Dela_Gothic_One } from "next/font/google";
 
-export const jost = Jost({ subsets: ["latin", "latin-ext"], variable: "--font-jost" });
+export const archivo = Archivo({
+  subsets: ["latin", "latin-ext"],
+  axes: ["wdth"],
+  variable: "--font-archivo",
+});
 
-export const bodoni = Bodoni_Moda({
+export const dela = Dela_Gothic_One({
+  weight: "400",
   subsets: ["latin"],
-  axes: ["opsz"],
-  variable: "--font-bodoni",
+  variable: "--font-dela",
 });

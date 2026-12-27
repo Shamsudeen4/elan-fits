@@ -22,7 +22,7 @@ function Line({ line }) {
   const { id, fit, size, quantity } = line;
   return (
     <li className="flex gap-4 border-b border-line py-6">
-      <div className="relative aspect-[4/5] w-24 shrink-0 self-start bg-mist">
+      <div className="relative aspect-[4/5] w-24 shrink-0 self-start overflow-hidden rounded-xl bg-mist">
         <Image src={product.image} alt="" fill sizes="96px" className="object-cover" />
       </div>
       <div className="min-w-0 flex-1">
@@ -72,7 +72,7 @@ export default function Bag() {
     >
       <div className="flex min-h-full flex-col px-5 sm:px-8">
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-paper py-4">
-          <h2 id="bag-title" className="font-display text-3xl">
+          <h2 id="bag-title" className="section-title !text-3xl">
             Your cart
           </h2>
           <button type="button" className="min-h-11 text-sm font-medium" onClick={close}>

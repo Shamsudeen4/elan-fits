@@ -9,7 +9,7 @@ export default function Testimonials() {
         {testimonials.map(({ quote, name }) => (
           <li key={`${name}-${quote}`}>
             <figure>
-              <blockquote className="font-display text-2xl leading-snug">“{quote}”</blockquote>
+              <blockquote className="text-2xl leading-snug">“{quote}”</blockquote>
               <figcaption className="mt-4 text-sm font-semibold">{name}</figcaption>
             </figure>
           </li>

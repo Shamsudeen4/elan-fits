@@ -1,26 +1,48 @@
+import Image from "next/image";
 import Link from "next/link";
-import { contact, site } from "@/lib/site";
+import { contact, site, whatsappLink } from "@/lib/site";
+
+const columns = [
+  {
+    title: "Shop",
+    links: [["/women", "Women"], ["/men", "Men"], ["/unisex", "Unisex"], ["/products", "All shoes"]],
+  },
+  { title: "Elan Fits", links: [["/about", "Our story"], ["/contact", "Contact"]] },
+];
 
 export default function Footer() {
+  const whatsapp = whatsappLink("Hello Elan Fits, I have a question.");
   return (
     <footer className="bg-ink text-paper">
-      <div className="container-page flex flex-col gap-6 py-14 sm:flex-row sm:items-center sm:justify-between">
+      <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.4fr] lg:py-20">
+        <Image src="/logo-white.svg" width={224} height={83} alt={`${site.name}, ${site.tagline.toLowerCase()}`} unoptimized className="w-56" />
+        {columns.map(({ title, links }) => (
+          <nav key={title} aria-label={title}>
+            <h2 className="text-xl font-bold">{title}</h2>
+            <ul className="mt-3">
+              {links.map(([href, label]) => (
+                <li key={href}>
+                  <Link href={href} className="inline-flex min-h-10 items-center hover:underline">{label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
         <div>
-          <p className="font-display text-4xl leading-none">{site.name}</p>
-          <p className="mt-2">{site.tagline}</p>
+          <h2 className="text-xl font-bold">Talk to us</h2>
+          {whatsapp && (
+            <>
+              <p className="mb-5 mt-4">WhatsApp {contact.whatsapp}</p>
+              <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-light">Chat on WhatsApp</a>
+            </>
+          )}
+          {contact.instagram && (
+            <p className="mt-4"><a href={contact.instagram} className="underline underline-offset-4">Instagram</a></p>
+          )}
         </div>
-        <nav aria-label="Footer">
-          <ul className="flex flex-wrap gap-x-8 gap-y-3">
-            <li><Link href="/women" className="hover:underline">Women</Link></li>
-            <li><Link href="/men" className="hover:underline">Men</Link></li>
-            <li><Link href="/products" className="hover:underline">All shoes</Link></li>
-            <li><Link href="/about" className="hover:underline">Our story</Link></li>
-            <li><Link href="/contact" className="hover:underline">Contact</Link></li>
-            {contact.instagram && (
-              <li><a href={contact.instagram} className="hover:underline">Instagram</a></li>
-            )}
-          </ul>
-        </nav>
+      </div>
+      <div className="border-t border-muted">
+        <p className="container-page py-5 text-sm">© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
       </div>
     </footer>
   );
