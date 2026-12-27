@@ -1,10 +1,11 @@
+import { basketPath } from "@/components/Icons";
 import { Fragment } from "react";
 
 const icon = { width: 44, height: 44, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true };
 
 const steps = [
   { text: "Choose your shoe and size", path: "M2.500 15.500c0-1.500 1.500-2 3.500-2.300 2.500-.4 4.500-1.200 6.500-1.200 4 0 9 .8 9 3.500zM2.500 15.500V18h19v-2.500M7.500 13c.5-4 3-6 5.500-6s4 2.200 4.500 5.700M10.500 12.300 14.800 8" },
-  { text: "Add it to your cart", path: "M5 8h14l-1 12H6zM9 8V7a3 3 0 0 1 6 0v1" },
+  { text: "Add it to your cart", path: basketPath },
   { text: "Send your order on WhatsApp", path: "M4 20l1.300-3.900A8 8 0 1 1 8.200 19zM8.500 11h7M8.500 14h4.500" },
 ];
 

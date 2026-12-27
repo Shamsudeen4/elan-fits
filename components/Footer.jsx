@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { SocialIcon } from "@/components/Icons";
 import { contact, site, whatsappLink } from "@/lib/site";
 
 const columns = [
@@ -40,8 +41,10 @@ export default function Footer() {
             <ul className="mt-5">
               {contact.socials.map(({ label, handle, href }) => (
                 <li key={label}>
-                  <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-2 hover:underline">
-                    {label} <span className="normal-case">@{handle}</span>
+                  <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-3 hover:underline">
+                    <SocialIcon name={label} />
+                    <span className="sr-only">{label}</span>
+                    <span className="normal-case">@{handle}</span>
                   </a>
                 </li>
               ))}

@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { openBag, useBag } from "@/lib/bag";
 import { contact, whatsappLink } from "@/lib/site";
+import { BasketIcon } from "@/components/Icons";
 
 const links = [
   { href: "/", label: "Home" },
@@ -71,17 +72,22 @@ export default function Navbar() {
           <div className="flex items-center gap-2">
             <button
               type="button"
-              className="flex min-h-11 items-center gap-2 rounded-full bg-ink py-1 pl-5 pr-2 font-semibold text-paper"
+              className="relative grid size-12 place-items-center rounded-full bg-ink text-paper"
               onClick={() => {
                 close();
                 openBag();
               }}
             >
-              Cart
-              <span className="grid h-7 min-w-7 place-items-center rounded-full bg-paper px-1.5 text-sm text-ink tabular-nums">
-                {count}
-                <span className="sr-only"> items</span>
-              </span>
+              <BasketIcon />
+              <span className="sr-only">Cart {count} items</span>
+              {count > 0 && (
+                <span
+                  aria-hidden="true"
+                  className="absolute -right-1.5 -top-1.5 grid h-6 min-w-6 place-items-center rounded-full bg-paper px-1 text-xs font-bold text-ink tabular-nums ring-2 ring-ink"
+                >
+                  {count}
+                </span>
+              )}
             </button>
             <button
               type="button"
