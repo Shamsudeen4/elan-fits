@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-archivo), sans-serif;
+  --font-sans: var(--font-inter), sans-serif;
   --font-display: var(--font-dela), sans-serif;
 }
 
@@ -22,7 +22,6 @@
   }
   body {
     @apply bg-paper font-sans text-ink;
-    font-stretch: 90%;
   }
   h1,
   h2,

@@ -1,9 +1,8 @@
-import { Archivo, Dela_Gothic_One } from "next/font/google";
+import { Dela_Gothic_One, Inter } from "next/font/google";
 
-export const archivo = Archivo({
+export const inter = Inter({
   subsets: ["latin", "latin-ext"],
-  axes: ["wdth"],
-  variable: "--font-archivo",
+  variable: "--font-inter",
 });
 
 export const dela = Dela_Gothic_One({

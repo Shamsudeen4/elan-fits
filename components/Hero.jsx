@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { heroShoes, priceLabel, products } from "@/lib/site";
+import ProductName from "./ProductName";
 
 const slides = heroShoes.map((slug) => products.find((product) => product.slug === slug));
 
@@ -22,9 +23,9 @@ export default function Hero() {
     <section aria-label="Welcome" className="relative -mt-20 overflow-hidden pt-20">
       <div
         aria-hidden="true"
-        className="hero-disc absolute left-1/2 top-[19rem] size-[150vw] -translate-x-1/2 rounded-full bg-brand sm:top-[22rem] lg:left-[48%] lg:top-1/2 lg:size-[max(82vw,78rem)] lg:-translate-y-1/2 lg:translate-x-0"
+        className="hero-disc absolute left-1/2 top-[19rem] bottom-0 w-[150vw] -translate-x-1/2 rounded-t-[75vw] bg-brand sm:top-[22rem] lg:bottom-auto lg:left-[48%] lg:top-1/2 lg:rounded-full lg:size-[max(82vw,78rem)] lg:-translate-y-1/2 lg:translate-x-0"
       />
-      <div className="container-page relative grid items-center pb-8 lg:min-h-[min(calc(100svh-7.5rem),50rem)] lg:grid-cols-[1.15fr_1fr] lg:pb-10">
+      <div className="container-page relative grid items-center pb-8 lg:min-h-[min(calc(100svh-7.5rem),52rem)] lg:grid-cols-[1.1fr_1fr] lg:pb-6">
         <div className="relative z-10 pt-6 lg:pt-0">
           <h1 className="font-display leading-[0.98] [font-variant-caps:small-caps]">
             <span className="block text-[clamp(2.25rem,5.3vw,5rem)]">Step Boldly.</span>{" "}
@@ -40,24 +41,33 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="relative">
-          <Link href={`/products/${shoe.slug}`} className="block">
+        <div className="relative mt-4 grid grid-cols-[auto_1fr] lg:mt-0 items-center gap-x-2 lg:gap-x-6">
+          {/* Stock photo: pexels.com/photo/5622579 (free licence). Swap in your own when you have one. */}
+          <Image
+            src="/hero-woman.webp"
+            alt="Smiling woman on a wooden stool, wearing flat black strappy sandals"
+            width={585}
+            height={2000}
+            preload
+            sizes="(min-width: 1024px) 16rem, 10rem"
+            className="h-[29rem] w-auto sm:h-[38rem] lg:row-span-2 lg:-mb-4 lg:h-[min(82svh,48rem)]"
+          />
+          <Link href={`/products/${shoe.slug}`} className="block min-w-0 lg:self-end">
             <Image
               key={shoe.slug}
               src={shoe.image}
               alt={shoe.name}
               width={1200}
               height={1500}
-              preload={current === 0}
-              sizes="(min-width: 1024px) 45vw, 90vw"
-              className="hero-shoe mx-auto h-[23rem] w-auto object-contain sm:h-[30rem] lg:-my-6 lg:h-[min(76svh,41rem)]"
+              sizes="(min-width: 1024px) 28vw, 60vw"
+              className="hero-shoe mx-auto h-auto w-full max-w-[24rem] object-contain"
             />
-            <span className="flex flex-wrap items-baseline justify-center gap-x-4 text-2xl font-bold lg:justify-end">
-              {shoe.name}
-              <span className="font-medium">{priceLabel(shoe)}</span>
+            <span className="block text-center text-xl font-bold leading-tight sm:text-2xl">
+              <ProductName name={shoe.name} />
+              <span className="mt-1 block font-medium">{priceLabel(shoe)}</span>
             </span>
           </Link>
-          <div className="mt-3 flex items-center justify-center gap-2 lg:justify-end">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-y-3 max-lg:col-span-2 lg:mt-2 lg:self-start">
             {slides.map((slide, index) => (
               <button
                 key={slide.slug}
@@ -70,7 +80,7 @@ export default function Hero() {
                 }}
                 className="rounded-xl border-2 border-transparent transition-colors aria-pressed:border-ink"
               >
-                <Image src={slide.image} alt="" width={64} height={80} className="h-16 w-13 object-contain" />
+                <Image src={slide.image} alt="" width={64} height={80} className="h-16 w-12 object-contain" />
               </button>
             ))}
             <button
