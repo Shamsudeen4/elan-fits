@@ -13,11 +13,12 @@ export default function Contact({ headingLevel: Heading = "h2" }) {
       text: contact.email,
       href: `mailto:${contact.email}`,
     },
-    contact.instagram && {
-      label: "Instagram",
-      text: "See our latest work",
-      href: contact.instagram,
-    },
+    ...contact.socials.map(({ label, handle, href }) => ({
+      label,
+      text: `@${handle}`,
+      href,
+      external: true,
+    })),
     contact.location && { label: "Location", text: contact.location },
   ].filter(Boolean);
   const hasDetails = Boolean(whatsapp) || details.length > 0;
@@ -43,12 +44,16 @@ export default function Contact({ headingLevel: Heading = "h2" }) {
         )}
         {details.length > 0 && (
           <dl className="mt-10 flex flex-wrap justify-center gap-x-16 gap-y-6">
-            {details.map(({ label, text, href }) => (
+            {details.map(({ label, text, href, external }) => (
               <div key={label}>
-                <dt className="font-medium">{label}</dt>
-                <dd className="mt-1 break-words">
+                <dt className="text-lg font-medium">{label}</dt>
+                <dd className="break-words">
                   {href ? (
-                    <a href={href} className="underline underline-offset-4">
+                    <a
+                      href={href}
+                      {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+                      className="inline-flex min-h-11 items-center text-lg normal-case underline underline-offset-4"
+                    >
                       {text}
                     </a>
                   ) : (

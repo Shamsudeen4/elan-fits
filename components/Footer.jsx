@@ -36,8 +36,16 @@ export default function Footer() {
               <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-light">Chat on WhatsApp</a>
             </>
           )}
-          {contact.instagram && (
-            <p className="mt-4"><a href={contact.instagram} className="underline underline-offset-4">Instagram</a></p>
+          {contact.socials.length > 0 && (
+            <ul className="mt-5">
+              {contact.socials.map(({ label, handle, href }) => (
+                <li key={label}>
+                  <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-2 hover:underline">
+                    {label} <span className="normal-case">@{handle}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           )}
         </div>
       </div>
