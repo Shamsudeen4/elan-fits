@@ -19,7 +19,7 @@ export function SizeSelect({ value, onChange, invalid, describedBy, selectRef })
         {sizes.map((size) => (
           <option key={size}>{size}</option>
         ))}
-        <option value={SIZE_UNSURE}>Not sure</option>
+        <option value={SIZE_UNSURE}>Not Sure</option>
       </select>
     </label>
   );
