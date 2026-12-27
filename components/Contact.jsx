@@ -26,7 +26,7 @@ export default function Contact({ headingLevel: Heading = "h2" }) {
     <section className="bg-brand">
       <div className="container-page py-20 text-center lg:py-32">
         <Heading className="section-title lg:text-8xl">Talk to us</Heading>
-        <p className="mx-auto mt-5 max-w-[50ch] text-lg">
+        <p className="mx-auto mt-5 max-w-[42ch] text-balance text-2xl leading-snug">
           {hasDetails
             ? "Tell us the style and size you want, and we’ll take it from there."
             : "Online ordering is opening soon. Please check back for our contact details."}

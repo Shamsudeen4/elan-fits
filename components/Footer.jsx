@@ -3,7 +3,7 @@ import { contact, site } from "@/lib/site";
 
 export default function Footer() {
   return (
-    <footer className="bg-ink text-white">
+    <footer className="bg-ink text-paper">
       <div className="container-page flex flex-col gap-6 py-14 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="font-display text-4xl leading-none">{site.name}</p>

@@ -9,7 +9,7 @@ export function SizeSelect({ value, onChange, invalid, describedBy, selectRef })
       Size (EU)
       <select
         ref={selectRef}
-        className="field mt-1 font-normal aria-[invalid=true]:border-2 aria-[invalid=true]:border-red-700"
+        className="field mt-1 font-normal aria-[invalid=true]:border-2 aria-[invalid=true]:border-red-800"
         value={value}
         aria-invalid={invalid || undefined}
         aria-describedby={describedBy}
@@ -32,7 +32,7 @@ export function Quantity({ value, onChange, name }) {
       <span className="block text-sm font-medium" aria-hidden="true">
         Quantity
       </span>
-      <div className="mt-1 flex items-center border border-muted bg-white">
+      <div className="mt-1 flex items-center border border-muted bg-paper">
         <button
           type="button"
           className={step}

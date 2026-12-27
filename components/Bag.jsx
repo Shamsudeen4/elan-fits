@@ -67,11 +67,11 @@ export default function Bag() {
       ref={dialog}
       id={BAG_ID}
       aria-labelledby="bag-title"
-      className="m-0 ml-auto h-dvh max-h-none w-full max-w-md bg-white text-ink backdrop:bg-ink/60"
+      className="m-0 ml-auto h-dvh max-h-none w-full max-w-md bg-paper text-ink backdrop:bg-ink/60"
       onClick={(event) => event.target === dialog.current && close()}
     >
       <div className="flex min-h-full flex-col px-5 sm:px-8">
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-white py-4">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-paper py-4">
           <h2 id="bag-title" className="font-display text-3xl">
             Your cart
           </h2>

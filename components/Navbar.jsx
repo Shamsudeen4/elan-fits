@@ -37,7 +37,7 @@ export default function Navbar() {
 
   return (
     <header
-      className="sticky top-0 z-20 bg-white"
+      className="sticky top-0 z-20 bg-paper"
       onKeyDown={(event) => event.key === "Escape" && close()}
     >
       <div className="container-page grid h-20 grid-cols-[1fr_auto_1fr] items-center">
@@ -54,7 +54,7 @@ export default function Navbar() {
           <ul className="flex gap-9">{shop.map(link)}</ul>
         </nav>
         <Link href="/" onClick={close}>
-          <Image src="/logo.png" width={145} height={58} alt="Elan Fits home" preload className="h-auto w-30 sm:w-36" />
+          <Image src="/logo-orange.png" width={145} height={58} alt="Elan Fits home" preload className="h-auto w-30 sm:w-36" />
         </Link>
         <div className="flex items-center gap-9 justify-self-end">
           <nav aria-label="About Elan Fits" className="hidden lg:block">
@@ -69,7 +69,7 @@ export default function Navbar() {
             }}
           >
             Cart
-            <span className="grid h-6 min-w-6 place-items-center rounded-full bg-brand px-1.5 text-sm font-medium tabular-nums">
+            <span className="grid h-6 min-w-6 place-items-center rounded-full bg-ink px-1.5 text-paper text-sm font-medium tabular-nums">
               {count}
               <span className="sr-only"> items</span>
             </span>
@@ -79,7 +79,7 @@ export default function Navbar() {
       <nav
         id="mobile-menu"
         aria-label="Menu"
-        className={`${open ? "block" : "hidden"} absolute inset-x-0 top-full h-[calc(100dvh-5rem)] overflow-y-auto bg-white px-5 pt-6 sm:px-8 lg:hidden`}
+        className={`${open ? "block" : "hidden"} absolute inset-x-0 top-full h-[calc(100dvh-5rem)] overflow-y-auto bg-paper px-5 pt-6 sm:px-8 lg:hidden`}
       >
         <ul>{[...shop, ...more].map(link)}</ul>
       </nav>

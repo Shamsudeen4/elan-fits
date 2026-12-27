@@ -15,7 +15,7 @@ function Choices({ legend, options, value, onChange, firstRef, errorId, classNam
         {options.map((option, index) => (
           <label
             key={option}
-            className="flex min-h-12 cursor-pointer items-center justify-center whitespace-nowrap border border-muted px-1 py-2 text-center transition-colors hover:border-ink has-checked:border-ink has-checked:bg-ink has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2"
+            className="flex min-h-12 cursor-pointer items-center justify-center whitespace-nowrap border border-muted px-1 py-2 text-center transition-colors hover:border-ink has-checked:border-ink has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-2 has-focus-visible:outline-offset-2"
           >
             <input
               ref={index === 0 ? firstRef : undefined}
@@ -86,7 +86,7 @@ export default function ProductOrder({ product }) {
           <Quantity value={quantity} onChange={setQuantity} name={product.name} />
         </div>
       </div>
-      <p id={errorId} role="alert" className="font-medium text-red-700">
+      <p id={errorId} role="alert" className="font-medium text-red-800">
         {missing && (
           <span className="block pt-5">
             {missing === "fit"

@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 const groups = [
-  { href: "/women", label: "Women", image: "magenta-turn-lock-slide", style: "bg-ink text-white" },
+  { href: "/women", label: "Women", image: "magenta-turn-lock-slide", style: "bg-ink text-paper" },
   { href: "/men", label: "Men", image: "burgundy-toe-loop-sandal", style: "bg-mist" },
 ];
 

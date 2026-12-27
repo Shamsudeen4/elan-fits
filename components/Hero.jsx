@@ -9,7 +9,7 @@ export default function Hero() {
           <h1 className="font-display text-[clamp(2.9rem,6.6vw,7.5rem)] leading-[0.98] tracking-[-0.02em]">
             Handcrafted leather footwear for all
           </h1>
-          <p className="mt-6 text-xl lg:mt-8 lg:text-2xl">Timeless. Durable. Beautiful.</p>
+          <p className="mt-6 text-2xl lg:mt-8">Timeless. Durable. Beautiful.</p>
           <div className="mt-8 flex flex-wrap gap-3 lg:mt-10">
             <Link href="/women" className="btn btn-ink">Shop women</Link>
             <Link href="/men" className="btn btn-ink">Shop men</Link>
