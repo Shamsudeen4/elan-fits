@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-inter), sans-serif;
+  --font-sans: var(--font-lexend), sans-serif;
   --font-display: var(--font-dela), sans-serif;
 }
 

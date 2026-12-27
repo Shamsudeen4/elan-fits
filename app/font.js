@@ -1,8 +1,8 @@
-import { Dela_Gothic_One, Inter } from "next/font/google";
+import { Dela_Gothic_One, Lexend_Deca } from "next/font/google";
 
-export const inter = Inter({
+export const lexend = Lexend_Deca({
   subsets: ["latin", "latin-ext"],
-  variable: "--font-inter",
+  variable: "--font-lexend",
 });
 
 export const dela = Dela_Gothic_One({
