@@ -2,8 +2,10 @@ import ProductGrid from "@/components/ProductGrid";
 import { productsFor } from "@/lib/site";
 
 export const metadata = {
-  title: "Men",
-  description: "Handcrafted slides, sandals and mules for men from Elan Fits.",
+  title: "Men’s Handcrafted Slides, Sandals & Mules",
+  description:
+    "Shop handcrafted slides, sandals and mules for men by Elan Fits. Pick your size and order on WhatsApp.",
+  alternates: { canonical: "/men" },
 };
 
 export default function MenPage() {

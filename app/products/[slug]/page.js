@@ -1,10 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import JsonLd from "@/components/JsonLd";
 import ProductCard from "@/components/ProductCard";
 import ProductName from "@/components/ProductName";
 import ProductOrder from "@/components/ProductOrder";
-import { products, shareImage, site } from "@/lib/site";
+import { fitsOf, priceLabel, priceOf, products, productUrl, shareImage, site } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -18,16 +19,48 @@ const find = async (params) => {
 };
 
 export async function generateMetadata({ params }) {
-  const { slug, name, description } = await find(params);
+  const product = await find(params);
+  const { slug, name, price } = product;
+  const cost = price === null ? "" : ` ${priceLabel(product)}.`;
+  const description = `${product.description}${cost} Handmade by ${site.name}. Order on WhatsApp.`;
   return {
     title: name,
     description,
+    alternates: { canonical: `/products/${slug}` },
     openGraph: {
       siteName: site.name,
       type: "website",
       url: `/products/${slug}`,
       images: [shareImage(slug, name)],
     },
+  };
+}
+
+// What Google reads: the shoe's name, picture and price.
+function productData(product) {
+  const { slug, name, description, image, category } = product;
+  const url = productUrl(slug);
+  const fits = fitsOf(product);
+  const offers = (fits.length ? fits : [undefined])
+    .map((fit) => ({
+      "@type": "Offer",
+      ...(fit && { name: `${fit}’s` }),
+      url,
+      price: priceOf(product, fit),
+      priceCurrency: "NGN",
+    }))
+    .filter(({ price }) => price !== null);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name,
+    description,
+    sku: slug,
+    url,
+    image: [`${site.url}${shareImage(slug, name).url}`, `${site.url}${image}`],
+    brand: { "@type": "Brand", name: site.name },
+    ...(category && { category: `${category} footwear` }),
+    ...(offers.length && { offers }),
   };
 }
 
@@ -38,6 +71,7 @@ export default async function ProductPage({ params }) {
 
   return (
     <>
+      <JsonLd data={productData(product)} />
       <section className="container-page grid gap-x-16 pt-4 lg:grid-cols-[1.1fr_1fr] lg:pt-8">
         <div className="relative aspect-square overflow-hidden rounded-3xl bg-brand lg:aspect-auto lg:min-h-[44rem]">
           <Image

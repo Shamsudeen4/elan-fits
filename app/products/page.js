@@ -2,8 +2,10 @@ import ProductGrid from "@/components/ProductGrid";
 import { products } from "@/lib/site";
 
 export const metadata = {
-  title: "All shoes",
-  description: "Browse every handcrafted pair from Elan Fits.",
+  title: "All Handcrafted Shoes",
+  description:
+    "See every pair of handcrafted footwear from Elan Fits, with prices in naira. Pick your size and order on WhatsApp.",
+  alternates: { canonical: "/products" },
 };
 
 export default function ProductsPage() {

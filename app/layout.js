@@ -8,7 +8,7 @@ import "./globals.css";
 export const metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Handcrafted Leather Footwear`,
+    default: `${site.name} | Handcrafted Leather Slides, Sandals & Shoes`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -17,6 +17,7 @@ export const metadata = {
     type: "website",
     images: [shareImage("elan-fits", "Elan Fits logo beside a magenta leather slide")],
   },
+  ...(site.googleVerification && { verification: { google: site.googleVerification } }),
   twitter: { card: "summary_large_image" },
 };
 

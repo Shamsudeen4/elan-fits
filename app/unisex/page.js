@@ -2,8 +2,10 @@ import ProductGrid from "@/components/ProductGrid";
 import { productsFor } from "@/lib/site";
 
 export const metadata = {
-  title: "Unisex",
-  description: "Handcrafted unisex slides and sandals for women and men from Elan Fits.",
+  title: "Unisex Handcrafted Slides & Sandals",
+  description:
+    "Shop handcrafted slides and sandals for women and men by Elan Fits. Pick your size and order on WhatsApp.",
+  alternates: { canonical: "/unisex" },
 };
 
 export default function UnisexPage() {
