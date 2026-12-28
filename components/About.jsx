@@ -20,13 +20,14 @@ export default function About({ headingLevel: Heading = "h2" }) {
         </p>
       </div>
       <Image
-        src="/salamah-portrait.jpg"
-        width={640}
-        height={800}
+        src="/ceo-portrait.jpg"
+        width={810}
+        height={1013}
+        preload
         sizes="(min-width: 768px) 40vw, 100vw"
-        alt="The CEO of Elan Fits in a white hijab and patterned top walking outdoors"
-        /* Never taller than the space under the header, so the whole photo shows. */
-        className="mx-auto aspect-[4/5] max-h-[calc(100svh-12.5rem)] min-h-80 w-auto max-w-full rounded-3xl object-cover md:ml-auto md:mr-0"
+        alt="The CEO of Elan Fits smiling, in a cream hijab and denim jacket"
+        /* Sized from the screen height so the whole photo shows, and its space is kept while it loads. */
+        className="mx-auto aspect-[4/5] h-auto w-[min(100%,max(16rem,calc((100svh-12.5rem)*0.8)))] rounded-3xl bg-mist object-cover md:mr-0"
       />
     </section>
   );
