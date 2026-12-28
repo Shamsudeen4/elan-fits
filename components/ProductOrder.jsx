@@ -1,9 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useId, useRef, useState } from "react";
-import { addToBag, interestMessage, openBag } from "@/lib/bag";
-import { fitsOf, formatNaira, priceLabel, SIZE_UNSURE, sizes, whatsappLink } from "@/lib/site";
+import { addToBag, openBag } from "@/lib/bag";
+import { fitsOf, formatNaira, priceLabel, sizes } from "@/lib/site";
 import { Quantity } from "./OrderFields";
 
 function Choices({ legend, options, value, onChange, firstRef, errorId, className, render }) {
@@ -43,7 +42,6 @@ export default function ProductOrder({ product }) {
   const firstSize = useRef(null);
   const errorId = useId();
   const item = { slug: product.slug, fit, size, quantity };
-  const href = whatsappLink(interestMessage([item]));
 
   const isReady = () => {
     const needed = fits.length && !fit ? "fit" : !size ? "size" : "";
@@ -74,13 +72,13 @@ export default function ProductOrder({ product }) {
         )}
         <Choices
           legend="Size (EU)"
-          options={[...sizes, SIZE_UNSURE]}
+          options={sizes}
           value={size}
           onChange={choose(setSize)}
           firstRef={firstSize}
           errorId={missing === "size" ? errorId : undefined}
           className="grid grid-cols-4 gap-2 sm:grid-cols-6"
-          render={(option) => (option === SIZE_UNSURE ? "Not sure" : option)}
+          render={(option) => option}
         />
         <div className="justify-self-start">
           <Quantity value={quantity} onChange={setQuantity} name={product.name} />
@@ -91,7 +89,7 @@ export default function ProductOrder({ product }) {
           <span className="block pt-5">
             {missing === "fit"
               ? "Choose women’s or men’s first."
-              : "Choose a size first, or pick “Not sure”."}
+              : "Choose a size first."}
           </span>
         )}
       </p>
@@ -106,21 +104,6 @@ export default function ProductOrder({ product }) {
       >
         Add to cart
       </button>
-      <p className="mt-3 text-center">
-        {href ? (
-          <a
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-link"
-            onClick={(event) => !isReady() && event.preventDefault()}
-          >
-            Or order just this pair on WhatsApp
-          </a>
-        ) : (
-          <Link href="/contact" className="text-link">Contact us to order</Link>
-        )}
-      </p>
     </div>
   );
 }

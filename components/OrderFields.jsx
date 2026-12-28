@@ -1,7 +1,7 @@
 "use client";
 
 import { MAX_QUANTITY } from "@/lib/bag";
-import { SIZE_UNSURE, sizes } from "@/lib/site";
+import { sizes } from "@/lib/site";
 
 export function SizeSelect({ value, onChange, invalid, describedBy, selectRef }) {
   return (
@@ -19,7 +19,6 @@ export function SizeSelect({ value, onChange, invalid, describedBy, selectRef })
         {sizes.map((size) => (
           <option key={size}>{size}</option>
         ))}
-        <option value={SIZE_UNSURE}>Not Sure</option>
       </select>
     </label>
   );

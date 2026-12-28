@@ -7,15 +7,28 @@ import { heroShoes, priceLabel, products } from "@/lib/site";
 import ProductName from "./ProductName";
 
 const slides = heroShoes.map((slug) => products.find((product) => product.slug === slug));
+const count = slides.length;
+const gap = 360 / (count - 1);
+// Where the next shoe waits on the ring, in degrees clockwise from the right.
+const start = 36;
+
+// Shoe number `index` after `turn` steps. Place 0 is the big one in the middle,
+// the rest stand evenly round the ring. Angles only ever count down, so every
+// shoe travels round the circle and never jumps back across it.
+function placeOf(index, turn) {
+  const steps = index - turn;
+  const place = ((steps % count) + count) % count;
+  return { place, angle: start + (place - 1) * gap + 360 * Math.floor(steps / count) };
+}
 
 export default function Hero() {
-  const [current, setCurrent] = useState(0);
+  const [turn, setTurn] = useState(0);
   const [paused, setPaused] = useState(false);
-  const shoe = slides[current];
+  const shoe = slides[turn % count];
 
   useEffect(() => {
     if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = setInterval(() => setCurrent((index) => (index + 1) % slides.length), 4500);
+    const timer = setInterval(() => setTurn((now) => now + 1), 3500);
     return () => clearInterval(timer);
   }, [paused]);
 
@@ -41,51 +54,47 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="relative mt-4 grid text-ink-deep grid-cols-[auto_1fr] lg:mt-0 items-center gap-x-2 lg:gap-x-6">
-          {/* Stock photo: pexels.com/photo/5622579 (free licence). Swap in your own when you have one. */}
-          <Image
-            src="/hero-woman.webp"
-            alt="Smiling woman on a wooden stool, wearing flat black strappy sandals"
-            width={585}
-            height={2000}
-            preload
-            sizes="(min-width: 1024px) 16rem, 10rem"
-            className="h-[29rem] w-auto sm:h-[38rem] lg:row-span-2 lg:-mb-4 lg:h-[min(82svh,48rem)]"
-          />
-          <Link href={`/products/${shoe.slug}`} className="block min-w-0 lg:self-end">
-            <Image
-              key={shoe.slug}
-              src={shoe.image}
-              alt={shoe.name}
-              width={1200}
-              height={1500}
-              sizes="(min-width: 1024px) 28vw, 60vw"
-              className="hero-shoe mx-auto h-auto w-full max-w-[24rem] object-contain"
-            />
-            <span className="block text-center text-xl font-bold leading-tight sm:text-2xl">
+        <div className="mt-10 text-center text-ink-deep lg:mt-0">
+          <div className="hero-ring">
+            {slides.map((slide, index) => {
+              const { place, angle } = placeOf(index, turn);
+              return (
+                <Link
+                  key={slide.slug}
+                  href={`/products/${slide.slug}`}
+                  aria-label={place === 0 ? `See the ${slide.name}` : `Show ${slide.name}`}
+                  data-current={place === 0}
+                  className="hero-item"
+                  style={{ "--angle": `${angle}deg` }}
+                  onClick={(event) => {
+                    if (place === 0) return;
+                    event.preventDefault();
+                    setTurn(turn + place);
+                    setPaused(true);
+                  }}
+                >
+                  <Image
+                    src={slide.image}
+                    alt={slide.name}
+                    width={1200}
+                    height={1500}
+                    preload={index === 0}
+                    loading={index === 0 ? undefined : "eager"}
+                    sizes="(min-width: 1024px) 28vw, 60vw"
+                    className="h-auto w-full"
+                  />
+                </Link>
+              );
+            })}
+          </div>
+          <div className="mt-3 flex items-center justify-center gap-5">
+            <p className="text-xl font-bold leading-tight sm:text-2xl">
               <ProductName name={shoe.name} />
               <span className="mt-1 block font-medium">{priceLabel(shoe)}</span>
-            </span>
-          </Link>
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-y-3 max-lg:col-span-2 lg:mt-2 lg:self-start">
-            {slides.map((slide, index) => (
-              <button
-                key={slide.slug}
-                type="button"
-                aria-label={`Show ${slide.name}`}
-                aria-pressed={index === current}
-                onClick={() => {
-                  setCurrent(index);
-                  setPaused(true);
-                }}
-                className="rounded-xl border-2 border-transparent transition-colors aria-pressed:border-ink"
-              >
-                <Image src={slide.image} alt="" width={64} height={80} className="h-16 w-12 object-contain" />
-              </button>
-            ))}
+            </p>
             <button
               type="button"
-              className="ml-1 min-h-11 rounded-full bg-ink px-4 text-sm font-semibold text-paper motion-reduce:hidden"
+              className="min-h-11 shrink-0 rounded-full bg-ink px-4 text-sm font-semibold text-paper motion-reduce:hidden"
               onClick={() => setPaused(!paused)}
             >
               {paused ? "Play" : "Pause"}
