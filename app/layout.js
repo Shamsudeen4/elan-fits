@@ -15,7 +15,7 @@ export const metadata = {
   openGraph: {
     siteName: site.name,
     type: "website",
-    images: [shareImage("elan-fits", "Elan Fits logo beside a magenta leather slide")],
+    images: [shareImage("elan-fits", "Elan Fits logo beside a burgundy leather slide")],
   },
   ...(site.googleVerification && { verification: { google: site.googleVerification } }),
   twitter: { card: "summary_large_image" },

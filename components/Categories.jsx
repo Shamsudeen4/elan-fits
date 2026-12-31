@@ -2,9 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 
 const groups = [
-  { href: "/women", label: "Women", image: "magenta-turn-lock-slide", style: "bg-ink text-paper" },
+  { href: "/women", label: "Women", image: "burgundy-turn-lock-slide", style: "bg-ink text-paper" },
   { href: "/men", label: "Men", image: "black-textured-mule", style: "bg-brand" },
-  { href: "/unisex", label: "Unisex", image: "burgundy-toe-loop-sandal", style: "bg-mist" },
+  { href: "/unisex", label: "Unisex", image: "brown-toe-loop-sandal", style: "bg-mist" },
 ];
 
 export default function Categories() {
